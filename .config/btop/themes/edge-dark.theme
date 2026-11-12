@@ -1,0 +1,52 @@
+# btop theme: Edge Dark (sainnhe/edge, default style)
+
+# Main
+theme[main_bg]="#2c2e34"
+theme[main_fg]="#c5cdd9"
+theme[title]="#c5cdd9"
+theme[hi_fg]="#6cb6eb"
+theme[selected_bg]="#414550"
+theme[selected_fg]="#6cb6eb"
+theme[inactive_fg]="#5e646e"
+theme[graph_text]="#758094"
+theme[meter_bg]="#3b3e48"
+theme[proc_misc]="#5dbbc1"
+
+# Boxes
+theme[cpu_box]="#6cb6eb"
+theme[mem_box]="#a0c980"
+theme[net_box]="#d38aea"
+theme[proc_box]="#ec7279"
+theme[div_line]="#414550"
+
+# Temp
+theme[temp_start]="#a0c980"
+theme[temp_mid]="#deb974"
+theme[temp_end]="#ec7279"
+
+# CPU
+theme[cpu_start]="#5dbbc1"
+theme[cpu_mid]="#6cb6eb"
+theme[cpu_end]="#d38aea"
+
+# Mem
+theme[free_start]="#a0c980"
+theme[free_mid]="#a0c980"
+theme[free_end]="#5dbbc1"
+theme[cached_start]="#6cb6eb"
+theme[cached_mid]="#6cb6eb"
+theme[cached_end]="#d38aea"
+theme[available_start]="#deb974"
+theme[available_mid]="#deb974"
+theme[available_end]="#ec7279"
+theme[used_start]="#a0c980"
+theme[used_mid]="#deb974"
+theme[used_end]="#ec7279"
+
+# Net
+theme[download_start]="#5dbbc1"
+theme[download_mid]="#6cb6eb"
+theme[download_end]="#d38aea"
+theme[upload_start]="#deb974"
+theme[upload_mid]="#ec7279"
+theme[upload_end]="#d38aea"

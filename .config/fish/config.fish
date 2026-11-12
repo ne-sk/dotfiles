@@ -25,3 +25,7 @@ function y
 end
 
 # COMPLETE=fish tms | source
+
+
+# Added by Antigravity CLI installer
+set -gx PATH "/home/nesk/.local/bin" $PATH

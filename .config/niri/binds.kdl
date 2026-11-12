@@ -1,30 +1,26 @@
 binds {
     Mod+Shift+Slash { show-hotkey-overlay; }
 
-    Mod+Return hotkey-overlay-title="Open a Terminal: ghostty" { spawn "ghostty"; }
+    Mod+Return hotkey-overlay-title="Open a Terminal: foot" { spawn-sh "footclient -e tmux"; }
 
-    Mod+Space hotkey-overlay-title="Vicinae Toggle" { spawn "vicinae" "toggle"; }
-    Mod+P hotkey-overlay-title="Vicinae Clipboard" { spawn "vicinae" "vicinae://launch/clipboard/history"; }
+    Mod+Space hotkey-overlay-title="Noctalia launcher" { spawn-sh "noctalia msg panel-toggle launcher"; }
 
-    Mod+F hotkey-overlay-title="Run yazi" { spawn "ns.py" "-id" "ghostty.terminal.yazi" "-s" "ghostty --class=ghostty.terminal.yazi -e yazi"; }
-    Mod+S hotkey-overlay-title="Run btop" { spawn "ns.py" "-id" "ghostty.terminal.btop" "-s" "ghostty --class=ghostty.terminal.btop -e btop"; }
+    Mod+F hotkey-overlay-title="Run yazi" { spawn "ns.py" "-id" "foot-yazi" "-s" "footclient --class=foot-yazi -e yazi"; }
+    Mod+S hotkey-overlay-title="Run btop" { spawn "ns.py" "-id" "foot-btop" "-s" "footclient --class=foot-btop -e btop"; }
+    Mod+E hotkey-overlay-title="Open wiki index" { spawn "ns.py" "-id" "foot-wiki" "-s" "footclient --class=foot-wiki -e nvim +WikiIndex"; }
+    Mod+D hotkey-overlay-title="Open journal" { spawn "ns.py" "-id" "foot-journal" "-s" "footclient --class=foot-journal -e nvim +WikiJournal"; }
     Mod+Slash hotkey-overlay-title="Run bitwarden" { spawn "ns.py" "-id" "Bitwarden" "-s" "bitwarden-desktop"; }
     // Mod+T hotkey-overlay-title="Run ticktick" { spawn "ns.py" "-id" "ticktick" "-s" "ticktick"; }
 
     Mod+Alt+S allow-when-locked=true hotkey-overlay-title=null { spawn-sh "pkill orca || exec orca"; }
 
-    XF86AudioRaiseVolume allow-when-locked=true { spawn-sh "swayosd-client --output-volume raise"; }
-    XF86AudioLowerVolume allow-when-locked=true { spawn-sh "swayosd-client --output-volume lower"; }
-    XF86AudioMute allow-when-locked=true { spawn-sh "swayosd-client --output-volume mute-toggle"; }
-    XF86AudioMicMute     allow-when-locked=true { spawn-sh "swayosd-client --input-volume mute-toggle"; }
+   // Alt+Tab { spawn-sh "noctalia msg window-switcher hold"; }
 
-    XF86AudioPlay        allow-when-locked=true { spawn-sh "swayosd-client --playerctl play-pause"; }
-    XF86AudioStop        allow-when-locked=true { spawn-sh "swayosd-client --playerctl stop"; }
-    XF86AudioPrev        allow-when-locked=true { spawn-sh "swayosd-client --playerctl previous"; }
-    XF86AudioNext        allow-when-locked=true { spawn-sh "swayosd-client --playerctl next"; }
-
-    XF86MonBrightnessUp allow-when-locked=true { spawn "swayosd-client" "--brightness" "raise" "--device" "intel_backlight"; }
-    XF86MonBrightnessDown allow-when-locked=true { spawn "swayosd-client" "--brightness" "lower" "--device" "intel_backlight"; }
+    XF86AudioRaiseVolume { spawn-sh "noctalia msg volume-up"; }
+    XF86AudioLowerVolume { spawn-sh "noctalia msg volume-down"; }
+    XF86AudioMute { spawn-sh "noctalia msg volume-mute"; }
+    XF86MonBrightnessUp { spawn-sh "noctalia msg brightness-up"; }
+    XF86MonBrightnessDown { spawn-sh "noctalia msg brightness-down"; }
 
     Mod+O repeat=false { toggle-overview; }
 
@@ -148,10 +144,9 @@ binds {
 
     Mod+W { toggle-column-tabbed-display; }
 
-    // Print { screenshot; }
-    Print { spawn-sh "grim -g \"$(slurp)\" - | swappy -f -"; }
+    Print { spawn-sh "noctalia msg screenshot-region"; }
     Ctrl+Print { screenshot-screen; }
-    Alt+Print hotkey-overlay-title="Region screen record" { spawn "/home/nesk/.config/niri/scripts/screenrecord.sh"; }
+    Alt+Print hotkey-overlay-title="Region screen record" { spawn "/home/nesk/.config/screenrecord.sh"; }
 
     Mod+Escape allow-inhibiting=false { toggle-keyboard-shortcuts-inhibit; }
 

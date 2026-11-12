@@ -16,7 +16,7 @@
     <followMouse>yes</followMouse>
     <!-- <raiseOnFocus>yes</raiseOnFocus> -->
   </focus>
-  <desktops number="5">
+  <desktops number="9">
   </desktops>
   <libinput>
     <device category="touchpad">
@@ -26,38 +26,37 @@
   <keyboard>
     <repeatRate>35</repeatRate>
     <repeatDelay>300</repeatDelay>
-    <!-- <default></default> -->
+    <default></default>
     <!-- Core keys -->
     <keybind key="W-space">
       <action name="Execute">
-        <!-- <command>vicinae toggle</command> -->
-        <command>noctalia msg panel-toggle launcher</command>
+        <command>rofi -show drun</command>
       </action>
     </keybind>
     <!-- Media keys -->
     <keybind key="XF86AudioRaiseVolume">
       <action name="Execute">
-        <command>noctalia msg volume-up</command>
+        <command>swayosd-client --output-volume raise</command>
       </action>
     </keybind>
     <keybind key="XF86AudioLowerVolume">
       <action name="Execute">
-        <command>noctalia msg volume-down</command>
+        <command>swayosd-client --output-volume lower</command>
       </action>
     </keybind>
     <keybind key="XF86AudioMute">
       <action name="Execute">
-        <command>noctalia msg volume-mute</command>
+        <command>swayosd-client --output-volume mute-toggle</command>
       </action>
     </keybind>
     <keybind key="XF86MonBrightnessUp">
       <action name="Execute">
-        <command>noctalia msg brightness-up</command>
+        <command>swayosd-client --brightness raise --device intel_backlight</command>
       </action>
     </keybind>
     <keybind key="XF86MonBrightnessDown">
       <action name="Execute">
-        <command>noctalia msg brightness-down</command>
+        <command>swayosd-client --brightness lower --device intel_backlight</command>
       </action>
     </keybind>
     <keybind key="W-d" layoutDependent="yes">
@@ -66,7 +65,15 @@
     <!-- my keybinds -->
     <keybind key="W-Return" layoutDependent="yes">
       <action name="Execute">
-        <command>ghostty</command>
+        <command>footclient -e tmux</command>
+      </action>
+    </keybind>
+    <keybind key="W-q" layoutDependent="yes">
+      <action name="Close"></action>
+    </keybind>
+    <keybind key="W-f" layoutDependent="yes">
+      <action name="Execute">
+        <command>footclient -e yazi</command>
       </action>
     </keybind>
     <keybind key="W-e" layoutDependent="yes">
@@ -74,19 +81,21 @@
         <command>emacsclient -c</command>
       </action>
     </keybind>
-    <keybind key="W-q" layoutDependent="yes">
-      <action name="Close"></action>
-    </keybind>
     <keybind key="W-p" layoutDependent="yes">
       <action name="Execute">
-        <command>vicinae vicinae://launch/clipboard/history</command>
+        <command>footclient -e clipse</command>
       </action>
     </keybind>
     <keybind key="W-a" layoutDependent="yes">
       <action name="None"></action>
     </keybind>
+    <!-- monitor switching -->
     <keybind key="W-o" layoutDependent="yes">
-      <action name="None"></action>
+      <action name="FocusOutput" direction="left" wrap="yes" />
+    </keybind>
+    <!-- move application to next monitor -->
+    <keybind key="W-S-o" layoutDependent="yes">
+      <action name="MoveToOutput" direction="right" wrap="yes" />
     </keybind>
     <!--switch to desktops -->
     <keybind key="W-1">
@@ -106,6 +115,15 @@
     </keybind>
     <keybind key="W-6">
       <action name="GoToDesktop" to="6"></action>
+    </keybind>
+    <keybind key="W-7">
+      <action name="GoToDesktop" to="7"></action>
+    </keybind>
+    <keybind key="W-8">
+      <action name="GoToDesktop" to="8"></action>
+    </keybind>
+    <keybind key="W-9">
+      <action name="GoToDesktop" to="9"></action>
     </keybind>
     <!-- switch to next & prev desktops -->
     <keybind key="W-u" layoutDependent="yes">
@@ -139,6 +157,21 @@
     <keybind key="W-S-6">
       <action name="SendToDesktop" to="6"></action>
     </keybind>
+    <keybind key="W-S-7">
+      <action name="SendToDesktop" to="7"></action>
+    </keybind>
+    <keybind key="W-S-8">
+      <action name="SendToDesktop" to="8"></action>
+    </keybind>
+    <keybind key="W-S-9">
+      <action name="SendToDesktop" to="9"></action>
+    </keybind>
+    <keybind key="W-S-u" layoutDependent="yes">
+      <action name="SendToDesktop" to="right"></action>
+    </keybind>
+    <keybind key="W-S-i" layoutDependent="yes">
+      <action name="SendToDesktop" to="left"></action>
+    </keybind>
     <!-- window binds -->
     <keybind key="W-equal" layoutDependent="yes">
       <action name="ResizeRelative" right="50"></action>
@@ -152,25 +185,37 @@
     <keybind key="W-C-minus" layoutDependent="yes">
       <action bottom="-50" name="ResizeRelative"></action>
     </keybind>
+    <keybind key="W-C-left" layoutDependent="yes">
+      <action name="MoveRelative" x="-50" />
+    </keybind>
+    <keybind key="W-C-right" layoutDependent="yes">
+      <action name="MoveRelative" x="50" />
+    </keybind>
+    <keybind key="W-C-up" layoutDependent="yes">
+      <action name="MoveRelative" y="-50" />
+    </keybind>
+    <keybind key="W-C-down" layoutDependent="yes">
+      <action name="MoveRelative" y="50" />
+    </keybind>
     <keybind key="W-m" layoutDependent="yes">
       <action direction="both" name="ToggleMaximize"></action>
     </keybind>
     <keybind key="W-S-f" layoutDependent="yes">
       <action name="ToggleFullscreen"></action>
     </keybind>
-    <keybind key="A-Tab">
+    <keybind key="W-Tab">
       <action name="NextWindow"></action>
       <action name="WarpCursor" to="window"></action>
     </keybind>
-    <keybind key="A-S-Tab">
+    <keybind key="W-S-Tab">
       <action name="PreviousWindow"></action>
       <action name="WarpCursor" to="window"></action>
     </keybind>
-    <keybind key="W-Tab">
+    <keybind key="A-Tab">
       <action name="NextWindowImmediate"></action>
       <action name="WarpCursor" to="window"></action>
     </keybind>
-    <keybind key="W-S-Tab">
+    <keybind key="A-S-Tab">
       <action name="PreviousWindowImmediate"></action>
       <action name="WarpCursor" to="window"></action>
     </keybind>
@@ -180,8 +225,12 @@
     <!-- screenrecord and screenshot -->
     <keybind key="Print">
       <action name="Execute">
-        <!-- <command>flameshot gui</command> -->
-        <command>noctalia msg screenshot-region</command>
+        <command>grim -g "$(slurp -b '#2E2A1E55' -c '#fb751bff')" -t ppm - | satty -f -</command>
+      </action>
+    </keybind>
+    <keybind key="W-Print">
+      <action name="Execute">
+        <command>~/.config/screenrecord.sh</command>
       </action>
     </keybind>
   </keyboard>

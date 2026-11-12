@@ -3,16 +3,18 @@
   padding: 0;
   margin: 0;
   min-height: 0;
-  border-radius: 0;
+  /* border-radius: 24px; */
   border: none;
   text-shadow: none;
   transition: none;
   box-shadow: none;
-  background-color: #2b2d37;
-  color: #c5cdd9;
+  /* font-weight: bold; */
+  background-color: #32302f;
+  color: #ddc7a1;
 }
 
 window#waybar {
+  /* background-color: transparent; */
   font-family: Maple Mono NF;
   font-size: 14px;
 }
@@ -26,6 +28,7 @@ window#waybar {
 }
 
 /* ===== COMMON PADDING ===== */
+#workspaces,
 #window,
 #bluetooth,
 #pulseaudio,
@@ -37,70 +40,80 @@ window#waybar {
 #power-profiles-daemon,
 #clock,
 #temperature,
+#power-profiles-daemon,
+#idle_inhibitor,
+#tray,
 #custom-notification {
-  padding: 8px 8px;
+  padding: 0px 8px;
+}
+
+#workspaces button.active * {
+  color: #e78a4e;
+}
+
+#pulseaudio.muted {
+  color: #e78a4e;
+}
+
+#idle_inhibitor.activated {
+  color: #e78a4e;
 }
 
 /* ===== MODULES ===== */
 
-#layout {
-  border-bottom: 2px solid transparent;
-  border-top: 2px solid transparent;
-}
+/* #workspaces button { */
+/*   margin: 0 6px; */
+/* } */
 
-#workspaces button {
-  margin: 0 6px;
-}
-
-#workspaces button.empty {
-  opacity: 0.3;
-}
-
-#workspaces button.active,
-#workspaces button.active * {
-  color: #d38aea;
-  font-weight: bold;
-  opacity: 1;
-}
-
-#workspaces {
-  border-bottom: 2px solid #5dbbc1;
-  border-top: 2px solid #5dbbc1;
-  border-radius: 10px;
-}
-
-#clock {
-  border-bottom: 2px solid #deb974;
-  border-top: 2px solid #deb974;
-  border-radius: 10px;
-}
-
-#network {
-  border-bottom: 2px solid #d38aea;
-  border-top: 2px solid #d38aea;
-  border-radius: 10px;
-}
-
-#bluetooth {
-  border-bottom: 2px solid #6cb6eb;
-  border-top: 2px solid #6cb6eb;
-  border-radius: 10px;
-}
-
-#pulseaudio {
-  border-bottom: 2px solid #a0c980;
-  border-top: 2px solid #a0c980;
-  border-radius: 10px;
-}
-
-#battery {
-  border-bottom: 2px solid #ec7279;
-  border-top: 2px solid #ec7279;
-  border-radius: 10px;
-}
-
-#custom-notification {
-  border-bottom: 2px solid #deb974;
-  border-top: 2px solid #deb974;
-  border-radius: 10px;
-}
+/* #workspaces { */
+/*     background-color: #e78a4e; */
+/* } */
+/**/
+/* #clock { */
+/*     background-color: #d8a657; */
+/* } */
+/**/
+/* #tray { */
+/*     background-color: #ddc7a1; */
+/* } */
+/**/
+/* #network { */
+/*     background-color: #ea6962; */
+/* } */
+/**/
+/* #temperature { */
+/*     background-color: #e78a4e; */
+/* } */
+/**/
+/* #bluetooth { */
+/*     background-color: #a9b665; */
+/* } */
+/**/
+/* #pulseaudio { */
+/*     background-color: #7daea3; */
+/* } */
+/**/
+/* #battery { */
+/*     background-color: #d8a657; */
+/* } */
+/**/
+/* #power-profiles-daemon { */
+/*     background-color: #89b482; */
+/* } */
+/**/
+/* #custom-notification { */
+/*     background-color: #ddc7a1; */
+/* } */
+/**/
+/* tooltip * { */
+/*     color: #ddc7a1; */
+/* } */
+/**/
+/* tooltip label { */
+/*     color: #ddc7a1; */
+/* } */
+/**/
+/* #tray menu { */
+/*     background-color: #ddc7a1; */
+/*     border-radius: 0px; */
+/* } */

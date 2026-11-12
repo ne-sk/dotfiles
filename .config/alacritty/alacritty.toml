@@ -1,0 +1,5 @@
+[general]
+import = ["/home/nesk/.config/alacritty/edge-dark.toml"]
+
+[font]
+size = 11.5

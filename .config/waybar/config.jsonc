@@ -1,13 +1,13 @@
 {
   "layer": "top",
-  "position": "bottom",
-  "height": 40,
-  "spacing": 4,
+  "position": "top",
+  "height": 32,
+  "spacing": 0,
   "modules-left": [
-    // "mango/layout",
-    // "mango/workspaces",
-    // "mango/window",
-    "ext/workspaces",
+    "mango/layout",
+    "mango/workspaces",
+    "mango/window",
+    // "ext/workspaces",
     // "wlr/taskbar",
     "mpris"
   ],
@@ -21,6 +21,8 @@
     "bluetooth",
     "pulseaudio",
     "battery",
+    "power-profiles-daemon",
+    "idle_inhibitor",
     "custom/notification"
   ],
   // modules left
@@ -40,25 +42,16 @@
       // "4": "[work]",
       // "5": "[misc]"
     },
+    "current-only": true,
     "on-click": "activate",
     "on-click-right": "toggle",
-    "overview-label": ""
+    "overview-label": " "
   },
   "mango/window": {
     "format": "{app_id}",
     // "tooltip": false,
     "icon": true,
     "icon-size": 18
-  },
-  "ext/workspaces": {
-    "format": "[{id}]",
-    "on-click": "activate",
-    "sort-by-name": false
-  },
-  "wlr/taskbar": {
-    "icon-size": 20,
-    "format": "{icon} {app_id}",
-    "active-only": true
   },
   "mpris": {
     "format": "| {title}",
@@ -80,9 +73,9 @@
   },
   "network": {
     "interval": 2,
-    "format": "󱘖 {bandwidthDownBits}",
-    "format-wifi": "{icon} {bandwidthDownBits}",
-    "format-ethernet": "󰈀 {bandwidthDownBits}",
+    "format": "󱘖 {ifname}",
+    "format-wifi": "{icon} {essid}",
+    "format-ethernet": "󰈀 {ifname}",
     "format-icons": [
       "󰤫",
       "󰤟",
@@ -94,7 +87,7 @@
     "states": {
       "normal": 25
     },
-    "on-click": "vicinae vicinae://launch/@dagimg-dot/store.vicinae.wifi-commander/scan-wifi"
+    "on-click": "footclient --class=foot-wifitui -e wifitui"
   },
   "temperature": {
     "thermal-zone": 7,
@@ -110,7 +103,7 @@
     "tooltip-format-connected": "{controller_alias}\t{controller_address}\n\n{num_connections} connected\n\n{device_enumerate}",
     "tooltip-format-enumerate-connected": "{device_alias}\t{device_address}",
     "tooltip-format-enumerate-connected-battery": "{device_alias}\t{device_address}\t{device_battery_percentage}%",
-    "on-click": "vicinae vicinae://launch/@Gelei/store.vicinae.bluetooth/devices"
+    "on-click": "footclient --class=foot-bluetui -e bluetui"
   },
   "pulseaudio": {
     "scroll-step": 2,
@@ -120,7 +113,7 @@
     "format-bluetooth-muted": "󰂲 {volume}%",
     "format-source": "{volume}% ",
     "on-click": "pactl set-sink-mute @DEFAULT_SINK@ toggle",
-    "on-click-right": "~/.config/custom_scripts/launch_tui.sh wiremix",
+    "on-click-right": "footclient --class=foot-wiremix -e wiremix",
     "tooltip": false,
     "max-volume": 130
   },
@@ -153,6 +146,27 @@
     "format-plugged": "󰂅 {capacity}%",
     "format-alt": "󱧥 {time}",
     "tooltip": false
+  },
+  "power-profiles-daemon": {
+    "format": "{icon}",
+    "tooltip-format": "Power profile: {profile}nCPU driver: {cpu_driver}nPlatform driver: {platform_driver}",
+    "tooltip": true,
+    "format-icons": {
+      "default": " ",
+      "performance": " ",
+      "balanced": " ",
+      "power-saver": " "
+    }
+  },
+  "idle_inhibitor": {
+    "format": "{icon}",
+    "format-icons": {
+      "activated": " ",
+      "deactivated": " "
+    },
+    "timeout": 60
+    // "dynamic-timeouts": true,
+    // "timeout-step": 10
   },
   "custom/notification": {
     "tooltip": false,

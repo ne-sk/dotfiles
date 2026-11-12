@@ -12,8 +12,10 @@ window-rule {
 // scratchpad applications
 window-rule {
   match app-id="Bitwarden"
-  match app-id="ghostty.terminal.btop"
-  match app-id="ghostty.terminal.yazi"
+  match app-id="foot-btop"
+  match app-id="foot-yazi"
+  match app-id="foot-journal"
+  match app-id="foot-wiki"
   open-on-workspace "Scratchpad"
   open-floating true
   open-focused false
@@ -28,8 +30,10 @@ window-rule {
 }
 
 window-rule {
-  match app-id="ghostty.terminal.btop"
-  match app-id="ghostty.terminal.yazi"
+  match app-id="foot-btop"
+  match app-id="foot-yazi"
+  match app-id="foot-wiki"
+  match app-id="foot-journal"
   default-window-height { fixed 600; }
   default-column-width { fixed 1000; }
 }
@@ -56,19 +60,37 @@ window-rule {
 window-rule {
     match is-active=false
     opacity 0.85
-    // background-effect {
-    //   blur true
-    // }
+    background-effect {
+      blur true
+      xray false
+    }
+}
+
+layer-rule {
+  match namespace="^noctalia-(bar-[^\"]+|notification|dock|panel|attached-panel|osd)$"
+  background-effect {
+    xray false
+    // blur false
+  }
+}
+
+/* Enable blur on noctalia's window switcher and disable xray. */
+layer-rule {
+    match namespace="noctalia-window-switcher"
+    background-effect {
+        blur true
+        xray false
+    }
 }
 
 
-// blur {
-//     // off
-//     passes 2
-//     offset 1
-//     noise 0.02
-//     saturation 1.5
-// }
+blur {
+    // off
+    passes 2
+    offset 3.0
+    noise 0.02
+    saturation 1.0
+}
 
 // // opacity rules
 // window-rule {
@@ -80,8 +102,10 @@ window-rule {
 // }
 
 window-rule {
-    geometry-corner-radius 0
-    clip-to-geometry true
+  match app-id="dev.noctalia.Noctalia"
+  open-floating true
+  default-column-width { fixed 1000; }
+  default-window-height { fixed 920; }
 }
 
 recent-windows {

@@ -1,0 +1,23 @@
+[colors-dark]
+
+# edge-dark
+background=2c2e34
+foreground=c5cdd9
+
+regular0=363944
+regular1=ec7279
+regular2=a0c980
+regular3=deb974
+regular4=6cb6eb
+regular5=d38aea
+regular6=5dbbc1
+regular7=c5cdd9
+
+bright0=363944
+bright1=ec7279
+bright2=a0c980
+bright3=deb974
+bright4=6cb6eb
+bright5=d38aea
+bright6=5ddbc1
+bright7=c5cdd9
