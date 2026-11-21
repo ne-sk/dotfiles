@@ -1,0 +1,39 @@
+# ~/.config/btop/themes/monoglow.theme
+# Mono Glow btop theme (palette from wnkz/monoglow.nvim, APACHE-2.0)
+
+theme[main_bg]="#121212"
+theme[main_fg]="#cccccc"
+theme[title]="#dddddd"
+theme[hi_fg]="#1bfd9c"
+
+theme[selected_bg]="#2a2a2a"
+theme[selected_fg]="#ffffff"
+theme[inactive_fg]="#4a4a4a"
+theme[proc_misc]="#879aad"
+
+theme[graph_text]="#aaaaaa"
+theme[meter_bg]="#2a2a2a"
+
+theme[cpu_box]="#4a4a4a"
+theme[mem_box]="#4a4a4a"
+theme[net_box]="#4a4a4a"
+theme[proc_box]="#4a4a4a"
+theme[div_line]="#2a2a2a"
+
+# Temp: gray -> light -> red only when hot
+theme[temp_start]="#7a7a7a"
+theme[temp_mid]="#cccccc"
+theme[temp_end]="#fd1b7c"
+
+# CPU: slate -> light gray -> red only at saturation
+theme[cpu_start]="#4d5a66"
+theme[cpu_mid]="#879aad"
+theme[cpu_end]="#dddddd"
+
+# Mem/Disk free
+theme[free_start]="#3d5a5a"
+theme[free_mid]="#66b2b2"
+theme[free_end]="#49c4c4"
+
+# Mem/Disk cached
+theme[cached_start]=

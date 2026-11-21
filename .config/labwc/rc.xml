@@ -30,33 +30,33 @@
     <!-- Core keys -->
     <keybind key="W-space">
       <action name="Execute">
-        <command>rofi -show drun</command>
+        <command>noctalia msg panel-toggle launcher</command>
       </action>
     </keybind>
     <!-- Media keys -->
     <keybind key="XF86AudioRaiseVolume">
       <action name="Execute">
-        <command>swayosd-client --output-volume raise</command>
+        <command>noctalia msg volume-up</command>
       </action>
     </keybind>
     <keybind key="XF86AudioLowerVolume">
       <action name="Execute">
-        <command>swayosd-client --output-volume lower</command>
+        <command>noctalia msg volume-down</command>
       </action>
     </keybind>
     <keybind key="XF86AudioMute">
       <action name="Execute">
-        <command>swayosd-client --output-volume mute-toggle</command>
+        <command>noctalia msg volume-mute</command>
       </action>
     </keybind>
     <keybind key="XF86MonBrightnessUp">
       <action name="Execute">
-        <command>swayosd-client --brightness raise --device intel_backlight</command>
+        <command>noctalia msg brightness-up</command>
       </action>
     </keybind>
     <keybind key="XF86MonBrightnessDown">
       <action name="Execute">
-        <command>swayosd-client --brightness lower --device intel_backlight</command>
+        <command>noctalia msg brightness-down</command>
       </action>
     </keybind>
     <keybind key="W-d" layoutDependent="yes">
@@ -78,12 +78,7 @@
     </keybind>
     <keybind key="W-e" layoutDependent="yes">
       <action name="Execute">
-        <command>emacsclient -c</command>
-      </action>
-    </keybind>
-    <keybind key="W-p" layoutDependent="yes">
-      <action name="Execute">
-        <command>footclient -e clipse</command>
+        <command>footclient --working-directory=~/wiki/ -e nvim +WikiJournal</command>
       </action>
     </keybind>
     <keybind key="W-a" layoutDependent="yes">
@@ -223,9 +218,9 @@
       <action name="AutoPlace" policy="center"></action>
     </keybind>
     <!-- screenrecord and screenshot -->
-    <keybind key="Print">
+    <keybind key="Print" layoutDependent="yes">
       <action name="Execute">
-        <command>grim -g "$(slurp -b '#2E2A1E55' -c '#fb751bff')" -t ppm - | satty -f -</command>
+        <command>noctalia msg screenshot-region</command>
       </action>
     </keybind>
     <keybind key="W-Print">
