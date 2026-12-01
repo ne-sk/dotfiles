@@ -2,14 +2,15 @@
   "layer": "top",
   "position": "top",
   "height": 32,
-  "spacing": 0,
+  "spacing": 4,
+  "margin-top": 5,
+  "margin-bottom": 1,
   "modules-left": [
     "mango/layout",
     "mango/workspaces",
-    "mango/window",
+    "mango/window"
     // "ext/workspaces",
     // "wlr/taskbar",
-    "mpris"
   ],
   "modules-center": [
     "clock"
@@ -42,7 +43,7 @@
       // "4": "[work]",
       // "5": "[misc]"
     },
-    "current-only": true,
+    "current-only": false,
     "on-click": "activate",
     "on-click-right": "toggle",
     "overview-label": " "
@@ -61,9 +62,10 @@
   },
   // modules center
   "clock": {
-    "format": "{:L%A %H:%M}",
+    "format": "{:L%a %d %b %H:%M}",
     "format-alt": "{:L%d %B W%V %Y}",
-    "tooltip": false,
+    "tooltip": true,
+    "tooltip-format": "<tt>{calendar}</tt>",
     "interval": 1
   },
   // modules right

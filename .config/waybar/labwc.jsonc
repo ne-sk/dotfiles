@@ -3,8 +3,11 @@
   "position": "top",
   "height": 32,
   "spacing": 4,
+  "margin-top": 5,
+  "margin-bottom": 1,
   "modules-left": [
-    "ext/workspaces"
+    "ext/workspaces",
+    "tray"
     // "wlr/taskbar",
     // "mpris"
   ],
@@ -12,7 +15,6 @@
     "clock"
   ],
   "modules-right": [
-    "tray",
     "network",
     // "temperature",
     "bluetooth",
@@ -26,8 +28,12 @@
   "ext/workspaces": {
     "format": "{id}",
     "on-click": "activate",
-    "active-only": true,
+    "active-only": false,
     "sort-by-name": false
+  },
+  "tray": {
+    "icon-size": 14,
+    "spacing": 8
   },
   "wlr/taskbar": {
     "icon-size": 20,
@@ -42,16 +48,13 @@
   },
   // modules center
   "clock": {
-    "format": "{:L%A %H:%M}",
+    "format": "{:L%a %d %b %H:%M}",
     "format-alt": "{:L%d %B W%V %Y}",
-    "tooltip": false,
+    "tooltip": true,
+    "tooltip-format": "<tt>{calendar}</tt>",
     "interval": 1
   },
   // modules right
-  "tray": {
-    "icon-size": 14,
-    "spacing": 8
-  },
   "network": {
     "interval": 2,
     "format": "󱘖 {ifname}",

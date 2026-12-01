@@ -1,0 +1,178 @@
+{
+  "layer": "top",
+  "position": "top",
+  "height": 32,
+  "spacing": 4,
+  "margin-top": 5,
+  "margin-bottom": 1,
+  "modules-left": [
+    "sway/mode",
+    "sway/workspaces",
+    "tray"
+    // "wlr/taskbar",
+    // "mpris"
+  ],
+  "modules-center": [
+    "clock"
+  ],
+  "modules-right": [
+    "network",
+    // "temperature",
+    "bluetooth",
+    "pulseaudio",
+    "battery",
+    "power-profiles-daemon",
+    "idle_inhibitor",
+    "custom/notification"
+  ],
+  // modules left
+  "sway/mode": {
+    "format": "{}",
+    "max-length": 50
+  },
+  "sway/workspaces": {
+    "format": "{index}",
+    // "on-click": "activate",
+  },
+  "tray": {
+    "icon-size": 14,
+    "spacing": 8
+  },
+  "wlr/taskbar": {
+    "icon-size": 20,
+    "format": "{icon} {app_id}",
+    "active-only": true
+  },
+  "mpris": {
+    "format": "| {title}",
+    "format-paused": "| <i>{title}</i>",
+    "title-len": 30
+    // "ignored-players": ["firefox"]
+  },
+  // modules center
+  "clock": {
+    "format": "{:L%a %d %b %H:%M}",
+    "format-alt": "{:L%d %B W%V %Y}",
+    "tooltip": true,
+    "tooltip-format": "<tt>{calendar}</tt>",
+    "interval": 1
+  },
+  // modules right
+  "network": {
+    "interval": 2,
+    "format": "󱘖 {ifname}",
+    "format-wifi": "{icon} {essid}",
+    "format-ethernet": "󰈀 {ifname}",
+    "format-icons": [
+      "󰤫",
+      "󰤟",
+      "󰤢",
+      "󰤥",
+      "󰤨"
+    ],
+    "tooltip-format-wifi": "{essid}",
+    "states": {
+      "normal": 25
+    },
+    "on-click": "footclient --app-id=wifitui -e wifitui"
+  },
+  "temperature": {
+    "thermal-zone": 7,
+    "interval": 2,
+    // "hwmon-path": ["/sys/class/hwmon/hwmon2/temp1_input", "/sys/class/thermal/thermal_zone0/temp"],
+    // "critical-threshold": 80,
+    // "format-critical": "{temperatureC}°C ",
+    "format": "{temperatureC}°C "
+  },
+  "bluetooth": {
+    "format": " {num_connections}",
+    "tooltip-format": "{controller_alias}\t{controller_address}\n\n{num_connections} connected",
+    "tooltip-format-connected": "{controller_alias}\t{controller_address}\n\n{num_connections} connected\n\n{device_enumerate}",
+    "tooltip-format-enumerate-connected": "{device_alias}\t{device_address}",
+    "tooltip-format-enumerate-connected-battery": "{device_alias}\t{device_address}\t{device_battery_percentage}%",
+    "on-click": "footclient --app-id=bluetui -e bluetui"
+  },
+  "pulseaudio": {
+    "scroll-step": 2,
+    "format": "  {volume}%",
+    "format-muted": "  {volume}%",
+    "format-bluetooth": "󰂰 {volume}%",
+    "format-bluetooth-muted": "󰂲 {volume}%",
+    "format-source": "{volume}% ",
+    "on-click": "pactl set-sink-mute @DEFAULT_SINK@ toggle",
+    "on-click-right": "footclient --app-id=wiremix -e wiremix",
+    "tooltip": false,
+    "max-volume": 130
+  },
+  "battery": {
+    "interval": 1,
+    "states": {
+      "good": 99,
+      "warning": 30,
+      "critical": 20
+    },
+    "format-icons": [
+      "󰂎",
+      "󰁺",
+      "󰁻",
+      "󰁽",
+      "󰁾",
+      "󰁿",
+      "󰂀",
+      "󰂁",
+      "󰂂",
+      "󰁹"
+    ],
+    "format": "{icon} {capacity}%",
+    "format-critical": "{icon} {capacity}% ",
+    "format-warning": "{icon} {capacity}%",
+    "format-full": "{icon} {capacity}%",
+    "format-charging": "󰂅 {capacity}%",
+    "format-charging-warning": "󰢝 {capacity}%",
+    "format-charging-critical": "󰢜 {capacity}%",
+    "format-plugged": "󰂅 {capacity}%",
+    "format-alt": "󱧥 {time}",
+    "tooltip": false
+  },
+  "power-profiles-daemon": {
+    "format": "{icon}",
+    "tooltip-format": "Power profile: {profile}nCPU driver: {cpu_driver}nPlatform driver: {platform_driver}",
+    "tooltip": true,
+    "format-icons": {
+      "default": " ",
+      "performance": " ",
+      "balanced": " ",
+      "power-saver": " "
+    }
+  },
+  "idle_inhibitor": {
+    "format": "{icon}",
+    "format-icons": {
+      "activated": " ",
+      "deactivated": " "
+    },
+    "timeout": 60
+    // "dynamic-timeouts": true,
+    // "timeout-step": 10
+  },
+  "custom/notification": {
+    "tooltip": false,
+    "format": "{icon}",
+    "format-icons": {
+      "notification": "<span foreground='red'><sup></sup></span>",
+      "none": "",
+      "dnd-notification": "<span foreground='red'><sup></sup></span>",
+      "dnd-none": "",
+      "inhibited-notification": "<span foreground='red'><sup></sup></span>",
+      "inhibited-none": "",
+      "dnd-inhibited-notification": "<span foreground='red'><sup></sup></span>",
+      "dnd-inhibited-none": ""
+    },
+    "return-type": "json",
+    "exec-if": "which swaync-client",
+    "exec": "swaync-client -swb",
+    "on-click": "swaync-client -t -sw",
+    "on-click-right": "swaync-client -d -sw",
+    "escape": true
+  }
+}

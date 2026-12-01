@@ -1,0 +1,34 @@
+# ~/.config/foot/foot.ini
+# name: Koda Light | author: Koda | license: MIT
+
+[colors-light]
+foreground=101010
+background=faf9f5
+
+regular0=e2e2e2
+regular1=ca0043
+regular2=407f00
+regular3=926200
+regular4=3d3d3d
+regular5=a200d1
+regular6=007d7d
+regular7=6a6a6a
+
+bright0=ababab
+bright1=f30052
+bright2=4f9a00
+bright3=b07700
+bright4=000000
+bright5=c301fb
+bright6=009797
+bright7=101010
+
+selection-foreground=101010
+selection-background=e2e2e2
+
+# cursor = <text color> <cursor color>
+cursor=ebebeb 6a6a6a
+
+# URLs (hint/launch underline color)
+jump-labels=faf9f5 b07700
+urls=b07700

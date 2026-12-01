@@ -5,7 +5,7 @@
   </theme>
   <!-- The config goes here -->
   <core>
-    <gap>0</gap>
+    <gap>4</gap>
     <keepBorder>yes</keepBorder>
   </core>
   <!-- Thumbnail-based window switcher -->
@@ -30,33 +30,33 @@
     <!-- Core keys -->
     <keybind key="W-space">
       <action name="Execute">
-        <command>noctalia msg panel-toggle launcher</command>
+        <command>rofi -show drun</command>
       </action>
     </keybind>
     <!-- Media keys -->
     <keybind key="XF86AudioRaiseVolume">
       <action name="Execute">
-        <command>noctalia msg volume-up</command>
+        <command>swayosd-client --output-volume raise</command>
       </action>
     </keybind>
     <keybind key="XF86AudioLowerVolume">
       <action name="Execute">
-        <command>noctalia msg volume-down</command>
+        <command>swayosd-client --output-volume lower</command>
       </action>
     </keybind>
     <keybind key="XF86AudioMute">
       <action name="Execute">
-        <command>noctalia msg volume-mute</command>
+        <command>swayosd-client --output-volume mute-toggle</command>
       </action>
     </keybind>
     <keybind key="XF86MonBrightnessUp">
       <action name="Execute">
-        <command>noctalia msg brightness-up</command>
+        <command>swayosd-client --brightness raise --device intel_backlight</command>
       </action>
     </keybind>
     <keybind key="XF86MonBrightnessDown">
       <action name="Execute">
-        <command>noctalia msg brightness-down</command>
+        <command>swayosd-client --brightness lower --device intel_backlight</command>
       </action>
     </keybind>
     <keybind key="W-d" layoutDependent="yes">
@@ -78,7 +78,12 @@
     </keybind>
     <keybind key="W-e" layoutDependent="yes">
       <action name="Execute">
-        <command>footclient --working-directory=~/wiki/ -e nvim +WikiJournal</command>
+        <command>footclient --window-size-pixels=1000x900 --working-directory=/home/nesk/notes -e nvim</command>
+      </action>
+    </keybind>
+    <keybind key="W-p" layoutDependent="yes">
+      <action name="Execute">
+        <command>footclient -e clipse</command>
       </action>
     </keybind>
     <keybind key="W-a" layoutDependent="yes">
@@ -220,7 +225,7 @@
     <!-- screenrecord and screenshot -->
     <keybind key="Print" layoutDependent="yes">
       <action name="Execute">
-        <command>noctalia msg screenshot-region</command>
+        <command>~/.config/screenshot.sh</command>
       </action>
     </keybind>
     <keybind key="W-Print">

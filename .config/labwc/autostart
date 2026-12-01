@@ -1,9 +1,15 @@
 dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP=labwc &
 systemctl --user start --ignore-dependencies xdg-desktop-portal &
 solaar --window=hide --battery-icons=solaar &
-mega-sync &
+mega-cmd &
 /usr/lib/mate-polkit/polkit-mate-authentication-agent-1 &
 kanshi &
 foot --server &
-noctalia &
+waybar --config ~/.config/waybar/labwc.jsonc &
+swaybg -i $HOME/Pictures/backgrounds/artur-sadlos-to-sh300-ooh-as-05i.jpg &
+swaync &
+~/.config/labwc/scripts/swayidle.sh &
+clipse -listen &
+swayosd-server &
+wlsunset &
 libinput-gestures-setup start &

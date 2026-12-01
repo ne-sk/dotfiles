@@ -1,6 +1,7 @@
 [opener]
 edit = [{ run = "nvim %s", block = true }]
 edit-image = [{ run = "pinta %s", block = false }]
+mpv = [{ run = "mpv %s", block = false }]
 
 [open]
 rules = [
@@ -14,5 +15,9 @@ rules = [
     "edit",
     "open",
   ] },
+  {
+      mime = "video/*", use = [
+      "mpv",
+   ] },
   { mime = "*/*", use = "open" },
 ]

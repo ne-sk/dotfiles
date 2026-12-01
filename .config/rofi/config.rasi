@@ -1,24 +1,24 @@
 * {
     g-spacing: 10px;
     g-margin: 0;
-    b-color: #24262D;
-    fg-color: #c5cdd9;
-    fgp-color: #888888FF;
-    b-radius: 0px;
+    b-color: #32302f;
+    fg-color: #ddc7a1;
+    fgp-color: #32302fFF;
+    b-radius: 12px;
     g-padding: 4px;
-    hl-color:#d38aea;
-    highlight: bold italic underline #ec7279;
+    hl-color:#e78a4e;
+    highlight: bold italic underline #89b482;
     hlt-color: #24262d;
     alt-color: #111111cc;
-    wbg-color: #201B14;
+    wbg-color: #32302f;
     // wbg-color: #201B14d0;
     w-border: 2px solid;
-    w-border-color: #6cb6eb;
+    w-border-color: #ddc7a1;
     w-padding: 12px;
 }
 
 configuration {
-    font: "JetBrainsMono Nerd Font bold 14";
+    font: "Maple Mono NF bold 14";
     modi: "drun";
     show-icons: true;
     sort: true;
