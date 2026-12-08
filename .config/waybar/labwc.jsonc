@@ -71,7 +71,7 @@
     "states": {
       "normal": 25
     },
-    "on-click": "footclient -e wifitui"
+    // "on-click": "footclient -e wifitui"
   },
   "temperature": {
     "thermal-zone": 7,

@@ -32,7 +32,7 @@
     "colors"
   ],
   "logo": {
-    "type": "kitty",
+    "type": "sixel",
     "source": "$HOME/Pictures/little-moi.jpg",
     "width": 20
   }

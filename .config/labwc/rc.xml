@@ -65,7 +65,7 @@
     <!-- my keybinds -->
     <keybind key="W-Return" layoutDependent="yes">
       <action name="Execute">
-        <command>footclient -e tmux</command>
+        <command>footclient --window-size-pixels=1000x900 -e tmux</command>
       </action>
     </keybind>
     <keybind key="W-q" layoutDependent="yes">
@@ -73,7 +73,7 @@
     </keybind>
     <keybind key="W-f" layoutDependent="yes">
       <action name="Execute">
-        <command>footclient -e yazi</command>
+        <command>footclient --window-size-pixels=1000x900 -e yazi</command>
       </action>
     </keybind>
     <keybind key="W-e" layoutDependent="yes">
@@ -225,7 +225,7 @@
     <!-- screenrecord and screenshot -->
     <keybind key="Print" layoutDependent="yes">
       <action name="Execute">
-        <command>~/.config/screenshot.sh</command>
+        <command>flameshot gui</command>
       </action>
     </keybind>
     <keybind key="W-Print">

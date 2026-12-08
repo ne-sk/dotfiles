@@ -7,6 +7,7 @@
   "margin-bottom": 1,
   "modules-left": [
     "mango/layout",
+    "mango/language",
     "mango/workspaces",
     "mango/window"
     // "ext/workspaces",
@@ -29,6 +30,9 @@
   // modules left
   "mango/layout": {
     "format": "{}"
+  },
+  "mango/language": {
+    "format": "{short}"
   },
   "mango/workspaces": {
     "format": "{icon}",
@@ -89,7 +93,7 @@
     "states": {
       "normal": 25
     },
-    "on-click": "footclient --class=foot-wifitui -e wifitui"
+    // "on-click": "footclient --class=foot-wifitui -e wifitui"
   },
   "temperature": {
     "thermal-zone": 7,

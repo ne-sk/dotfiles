@@ -12,4 +12,6 @@ swaync &
 clipse -listen &
 swayosd-server &
 wlsunset &
+nm-applet &
 libinput-gestures-setup start &
+flameshot &

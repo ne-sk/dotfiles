@@ -1,0 +1,5 @@
+require("config.keymap")
+require("config.options")
+require("config.lsp")
+require("config.ui2")
+require("config.autocmds")
