@@ -5,7 +5,7 @@
   </theme>
   <!-- The config goes here -->
   <core>
-    <gap>4</gap>
+    <gap>0</gap>
     <keepBorder>yes</keepBorder>
   </core>
   <!-- Thumbnail-based window switcher -->
@@ -30,7 +30,7 @@
     <!-- Core keys -->
     <keybind key="W-space">
       <action name="Execute">
-        <command>rofi -show drun</command>
+        <command>fuzzel</command>
       </action>
     </keybind>
     <!-- Media keys -->

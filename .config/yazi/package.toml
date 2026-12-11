@@ -3,6 +3,11 @@ use = "yazi-rs/plugins:mount"
 rev = "0be29a9"
 hash = "46cbdc05596a3ecd730b288e28c7079d"
 
+[[plugin.deps]]
+use = "TD-Sky/sudo"
+rev = "e70796a"
+hash = "74129f78c811cfe7c694d86c3f634c26"
+
 [[flavor.deps]]
 use = "AdithyanA2005/nord"
 rev = "34970be"

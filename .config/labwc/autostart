@@ -6,7 +6,7 @@ mega-cmd &
 kanshi &
 foot --server &
 waybar --config ~/.config/waybar/labwc.jsonc &
-swaybg -i $HOME/Pictures/backgrounds/artur-sadlos-to-sh300-ooh-as-05i.jpg &
+swaybg -i $HOME/Pictures/backgrounds/flowers.png &
 swaync &
 ~/.config/labwc/scripts/swayidle.sh &
 clipse -listen &

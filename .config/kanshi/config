@@ -3,11 +3,11 @@ profile {
 }
 
 profile {
-  output eDP-1 enable position 3840,600
+  output eDP-1 disable position 3840,600
   output DP-5 enable scale 1.0 position 0,0
 }
 
 profile {
-  output eDP-1 enable position 3840,500
+  output eDP-1 disable position 3840,500
   output DP-4 enable scale 1.0 position 0,0
 }

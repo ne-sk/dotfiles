@@ -11,6 +11,7 @@ require("render-markdown").setup({
 	heading = { enabled = false },
 	indent = { enabled = true },
 	pipe_table = { preset = "heavy" },
+	bullet = { enabled = false },
 	checkbox = {
 		enabled = false,
 	},

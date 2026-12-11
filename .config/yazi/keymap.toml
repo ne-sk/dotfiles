@@ -35,4 +35,18 @@ prepend_keymap = [
     "cd ~/",
     "plugin fzf",
   ], desc = "Jump to a file/directory via fzf" },
+  {
+    on = [
+    "<Space>",
+    "d", "D"],
+    run = "plugin sudo -- remove --permanently",
+    desc = "sudo delete"
+    },
+    {
+        on = [
+    "<Space>",
+        "d", "d"],
+        run = "plugin sudo -- remove",
+        desc = "sudo trash"
+      },
 ]
