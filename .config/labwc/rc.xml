@@ -78,7 +78,7 @@
     </keybind>
     <keybind key="W-e" layoutDependent="yes">
       <action name="Execute">
-        <command>footclient --window-size-pixels=1000x900 --working-directory=/home/nesk/notes -e nvim</command>
+        <command>emacsclient -c</command>
       </action>
     </keybind>
     <keybind key="W-p" layoutDependent="yes">

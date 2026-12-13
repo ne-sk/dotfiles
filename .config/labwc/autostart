@@ -15,3 +15,4 @@ wlsunset &
 nm-applet &
 libinput-gestures-setup start &
 flameshot &
+emacs --daemon &
