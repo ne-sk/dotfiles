@@ -26,7 +26,7 @@
   ],
   // modules left
   "ext/workspaces": {
-    "format": "{id}",
+    "format": "{id}:{name}",
     "on-click": "activate",
     "active-only": false,
     "sort-by-name": false

@@ -16,7 +16,16 @@
     <followMouse>yes</followMouse>
     <!-- <raiseOnFocus>yes</raiseOnFocus> -->
   </focus>
-  <desktops number="9">
+  <desktops number="">
+    <names>
+      <name>terminal</name>
+      <name>personal</name>
+      <name>work</name>
+      <name>notes</name>
+      <name>chat</name>
+      <name>learn</name>
+      <name>other</name>
+    </names>
   </desktops>
   <libinput>
     <device category="touchpad">
@@ -77,8 +86,7 @@
       </action>
     </keybind>
     <keybind key="W-e" layoutDependent="yes">
-      <action name="Execute">
-        <command>emacsclient -c</command>
+      <action name="none">
       </action>
     </keybind>
     <keybind key="W-p" layoutDependent="yes">
